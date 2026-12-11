@@ -36,7 +36,7 @@ The pre-design assessment and post-design review pass for planning. The design b
 | Critical behavior tests | Automate product scoping, summary and date handling, filter replacement and clearing, batch sizes and append behavior, both empty states, keyboard dismissal, and focus after controls disappear. |
 | Verifiable acceptance criteria | Use the three user stories and measurable outcomes in the spec. The quickstart maps them to supplied fixtures, controlled boundary fixtures, and nine design comparisons. |
 | Completion gates | Record passing `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, and `npm run build` on the same revision, plus browser and accessibility results. |
-| Human architecture review | Before implementing the proposed client-only data boundary, host-to-dialog contract, and initial React/Vite setup, record a human review of those decisions and its outcome. The proposal and rationale are in this plan, the research, and the contract. Review outcome is pending. |
+| Human architecture review | On 2026-12-11, the user confirmed review of the React/Vite setup, client-only fixture validation boundary, and host-to-dialog contract, and authorized implementation as planned. Rationale is recorded in [Research](research.md) and the [UI contract](contracts/reviews-dialog.md). |
 
 ## Project Structure
 

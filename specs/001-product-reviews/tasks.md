@@ -16,12 +16,12 @@ Each checkbox has a sequential task ID and repository-relative file paths. `[P]`
 
 Prepare the toolchain and wire the existing page to React.
 
-- [ ] T001 Obtain and record human review of the React/Vite setup, validated client-side data boundary, and host-to-dialog interface in `specs/001-product-reviews/plan.md`.
-- [ ] T002 Select Node 24 LTS, define the React 19 runtime and planned development packages in `package.json`, lock compatible versions in `package-lock.json`, and add the quickstart's dev, preview, typecheck, lint, test:unit, test:e2e, and build scripts.
-- [ ] T003 [P] Configure strict TypeScript for application, configuration, and test files in `tsconfig.json`. Set up Vite's React plugin and limit Vitest discovery to unit tests in `vite.config.ts`.
-- [ ] T004 [P] Configure ESLint with `typescript-eslint` for application and test files in `eslint.config.js`.
-- [ ] T005 [P] Configure Chromium, Firefox, and WebKit projects with a managed Vite server in `playwright.config.ts`. Install the browser engines and ignore generated Playwright reports and test results in `.gitignore`.
-- [ ] T006 Replace the starter placeholder, Tailwind CDN script, and legacy JavaScript entry in `index.html` with the React mount and `src/main.tsx` entry. Add the host shell in `src/App.tsx`, preserve challenge attribution, and confirm the dev server loads the shell.
+- [X] T001 Obtain and record human review of the React/Vite setup, validated client-side data boundary, and host-to-dialog interface in `specs/001-product-reviews/plan.md`.
+- [X] T002 Select Node 24 LTS, define the React 19 runtime and planned development packages in `package.json`, lock compatible versions in `package-lock.json`, and add the quickstart's dev, preview, typecheck, lint, test:unit, test:e2e, and build scripts.
+- [X] T003 [P] Configure strict TypeScript for application, configuration, and test files in `tsconfig.json`. Set up Vite's React plugin and limit Vitest discovery to unit tests in `vite.config.ts`.
+- [X] T004 [P] Configure ESLint with `typescript-eslint` for application and test files in `eslint.config.js`.
+- [X] T005 [P] Configure Chromium, Firefox, and WebKit projects with a managed Vite server in `playwright.config.ts`. Install the browser engines and ignore generated Playwright reports and test results in `.gitignore`.
+- [X] T006 Replace the starter placeholder, Tailwind CDN script, and legacy JavaScript entry in `index.html` with the React mount and `src/main.tsx` entry. Add the host shell in `src/App.tsx`, preserve challenge attribution, and confirm the dev server loads the shell.
 
 **Checkpoint** — The architecture review is recorded, the toolchain installs, and the starter page renders through React.
 
