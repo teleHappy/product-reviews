@@ -29,8 +29,8 @@ Prepare the toolchain and wire the existing page to React.
 
 Create the typed fixture boundary shared by all three stories.
 
-- [ ] T007 Write fixture validation tests in `tests/unit/review-data.test.ts` for the supplied catalog, duplicate IDs, missing references, invalid dates and rating values, and normalization of optional avatar and body fields.
-- [ ] T008 Validate and normalize `data/products.json`, `data/users.json`, and `data/product-reviews.json` once at startup in `src/reviews/review-data.ts`, with typed lookup and validation results. Implement the canonical fields [Product.id](data-model.md#fixture-boundary), [Product.name](data-model.md#fixture-boundary), [Reviewer.id](data-model.md#fixture-boundary), [Reviewer.name](data-model.md#fixture-boundary), [Reviewer.avatarUrl](data-model.md#fixture-boundary), [Review.sourceIndex](data-model.md#fixture-boundary), [Review.productId](data-model.md#fixture-boundary), [Review.reviewerId](data-model.md#fixture-boundary), [Review.rating](data-model.md#fixture-boundary), [Review.content](data-model.md#fixture-boundary), and [Review.calendarDate](data-model.md#fixture-boundary).
+- [X] T007 Write fixture validation tests in `tests/unit/review-data.test.ts` for the supplied catalog, duplicate IDs, missing references, invalid dates and rating values, and normalization of optional avatar and body fields.
+- [X] T008 Validate and normalize `data/products.json`, `data/users.json`, and `data/product-reviews.json` once at startup in `src/reviews/review-data.ts`, with typed lookup and validation results. Implement the canonical fields [Product.id](data-model.md#fixture-boundary), [Product.name](data-model.md#fixture-boundary), [Reviewer.id](data-model.md#fixture-boundary), [Reviewer.name](data-model.md#fixture-boundary), [Reviewer.avatarUrl](data-model.md#fixture-boundary), [Review.sourceIndex](data-model.md#fixture-boundary), [Review.productId](data-model.md#fixture-boundary), [Review.reviewerId](data-model.md#fixture-boundary), [Review.rating](data-model.md#fixture-boundary), [Review.content](data-model.md#fixture-boundary), and [Review.calendarDate](data-model.md#fixture-boundary).
 
 **Checkpoint** — Boundary tests pass and story code can use the normalized catalog.
 
@@ -42,16 +42,16 @@ Create the typed fixture boundary shared by all three stories.
 
 ### Tests for User Story 1
 
-- [ ] T009 [P] [US1] Write unit tests for product scoping, same-date source order, date formatting, initials, aggregate rounding, and first-batch sizing in `tests/unit/review-summary.test.ts`.
-- [ ] T010 [P] [US1] Write dialog contract and browser tests in `tests/e2e/reviews-reading.spec.ts` for populated and product-empty fixtures, initial counts, image load and fallback, reading order, Escape and close focus restoration, and axe scans. Use controlled avatar responses in the suite.
+- [X] T009 [P] [US1] Write unit tests for product scoping, same-date source order, date formatting, initials, aggregate rounding, and first-batch sizing in `tests/unit/review-summary.test.ts`.
+- [X] T010 [P] [US1] Write dialog contract and browser tests in `tests/e2e/reviews-reading.spec.ts` for populated and product-empty fixtures, initial counts, image load and fallback, reading order, Escape and close focus restoration, and axe scans. Use controlled avatar responses in the suite.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Derive the ordered product reviews, date and initials display values, product-wide [reviewCount](data-model.md#summary-and-visible-result), [averageRating](data-model.md#summary-and-visible-result), [bands](data-model.md#summary-and-visible-result), and first [batchSize](data-model.md#summary-and-visible-result) in `src/reviews/review-model.ts`.
-- [ ] T012 [P] [US1] Render the aggregate rating, total, and rating-band labels and proportions in `src/reviews/RatingSummary.tsx`, with accessible numeric values and the disabled presentation for the zero-review product.
-- [ ] T013 [P] [US1] Render ordered review entries and the product-empty illustration in `src/reviews/ReviewList.tsx`. Use source identity for list keys, show written text when present, and fall back to initials on missing or failed avatars.
-- [ ] T014 [US1] Implement the named native dialog, focus on open, dismissal, focus restoration, and the responsive first batch in `src/reviews/ReviewsDialog.tsx`. Wire the product selector, initial Voyager selection, accessible unavailable-data state, and “View reviews” action in `src/App.tsx`.
-- [ ] T015 [US1] Style the overlay, review cards, summary, and product-empty state in `src/reviews/reviews.css`. Match the reference widths and the 1024 px layout threshold, preserve reading order, and keep content and focus visible on narrow screens.
+- [X] T011 [US1] Derive the ordered product reviews, date and initials display values, product-wide [reviewCount](data-model.md#summary-and-visible-result), [averageRating](data-model.md#summary-and-visible-result), [bands](data-model.md#summary-and-visible-result), and first [batchSize](data-model.md#summary-and-visible-result) in `src/reviews/review-model.ts`.
+- [X] T012 [P] [US1] Render the aggregate rating, total, and rating-band labels and proportions in `src/reviews/RatingSummary.tsx`, with accessible numeric values and the disabled presentation for the zero-review product.
+- [X] T013 [P] [US1] Render ordered review entries and the product-empty illustration in `src/reviews/ReviewList.tsx`. Use source identity for list keys, show written text when present, and fall back to initials on missing or failed avatars.
+- [X] T014 [US1] Implement the named native dialog, focus on open, dismissal, focus restoration, and the responsive first batch in `src/reviews/ReviewsDialog.tsx`. Wire the product selector, initial Voyager selection, accessible unavailable-data state, and “View reviews” action in `src/App.tsx`.
+- [X] T015 [US1] Style the overlay, review cards, summary, and product-empty state in `src/reviews/reviews.css`. Match the reference widths and the 1024 px layout threshold, preserve reading order, and keep content and focus visible on narrow screens.
 
 **Checkpoint** — US1 stands on its own as a review-reading MVP. Its unit and browser tests pass.
 
@@ -63,15 +63,15 @@ Create the typed fixture boundary shared by all three stories.
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Write unit tests for exact rating matching, preserved source order, the unfiltered view, and zero matches in `tests/unit/review-filter.test.ts`.
-- [ ] T017 [P] [US2] Write browser tests for single selection, reselection, replacement, clearing, unchanged summary values, and zero-match versus zero-product behavior in `tests/e2e/reviews-filtering.spec.ts`. Cover keyboard selection, clear-button focus, status updates, and the filtered-empty axe scan.
+- [X] T016 [P] [US2] Write unit tests for exact rating matching, preserved source order, the unfiltered view, and zero matches in `tests/unit/review-filter.test.ts`.
+- [X] T017 [P] [US2] Write browser tests for single selection, reselection, replacement, clearing, unchanged summary values, and zero-match versus zero-product behavior in `tests/e2e/reviews-filtering.spec.ts`. Cover keyboard selection, clear-button focus, status updates, and the filtered-empty axe scan.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [P] [US2] Derive [matchingReviews](data-model.md#summary-and-visible-result) from ordered reviews and the optional active rating in `src/reviews/review-model.ts`. Keep the summary calculation tied to the complete product review set.
-- [ ] T019 [P] [US2] Add native rating radios, controlled selection, accessible band names, and the conditional “Clear filter” action in `src/reviews/RatingSummary.tsx`. Make the entire band row selectable and disable the group for an empty product.
-- [ ] T020 [US2] Wire the rating [session transitions](data-model.md#session-state-transitions), first-batch reset, result scroll reset, persistent status messages, and focus after clearing in `src/reviews/ReviewsDialog.tsx`. Render the distinct filtered-empty message in `src/reviews/ReviewList.tsx`.
-- [ ] T021 [US2] Style the rating rows and clear action in `src/reviews/reviews.css`, with distinguishable normal, hover, focus, disabled, and selected states and a selected indicator beyond color.
+- [X] T018 [P] [US2] Derive [matchingReviews](data-model.md#summary-and-visible-result) from ordered reviews and the optional active rating in `src/reviews/review-model.ts`. Keep the summary calculation tied to the complete product review set.
+- [X] T019 [P] [US2] Add native rating radios, controlled selection, accessible band names, and the conditional “Clear filter” action in `src/reviews/RatingSummary.tsx`. Make the entire band row selectable and disable the group for an empty product.
+- [X] T020 [US2] Wire the rating [session transitions](data-model.md#session-state-transitions), first-batch reset, result scroll reset, persistent status messages, and focus after clearing in `src/reviews/ReviewsDialog.tsx`. Render the distinct filtered-empty message in `src/reviews/ReviewList.tsx`.
+- [X] T021 [US2] Style the rating rows and clear action in `src/reviews/reviews.css`, with distinguishable normal, hover, focus, disabled, and selected states and a selected indicator beyond color.
 
 **Checkpoint** — Users can filter and clear the initial list in one action each. The filtering tests pass with the reading tests.
 
@@ -83,14 +83,14 @@ Create the typed fixture boundary shared by all three stories.
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Write unit tests for visible and remaining counts, batch limits, and singular and plural labels in `tests/unit/review-pagination.test.ts`. Cover exact batches and expansion retained across a resize.
-- [ ] T023 [P] [US3] Write pagination contract tests in `tests/e2e/reviews-pagination.spec.ts` for ordered append, final-batch focus and announcements, breakpoint changes, and reset on filter changes, clearing, product changes, and reopening. Use controlled desktop data with 17 and 13 reviews via `tests/e2e/fixtures/review-batches.html` and `tests/e2e/fixtures/review-batches.tsx` to exercise the five- and one-review buttons.
+- [X] T022 [P] [US3] Write unit tests for visible and remaining counts, batch limits, and singular and plural labels in `tests/unit/review-pagination.test.ts`. Cover exact batches and expansion retained across a resize.
+- [X] T023 [P] [US3] Write pagination contract tests in `tests/e2e/reviews-pagination.spec.ts` for ordered append, final-batch focus and announcements, breakpoint changes, and reset on filter changes, clearing, product changes, and reopening. Use controlled desktop data with 17 and 13 reviews via `tests/e2e/fixtures/review-batches.html` and `tests/e2e/fixtures/review-batches.tsx` to exercise the five- and one-review buttons.
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] Extend the list derivation in `src/reviews/review-model.ts` with [visibleCount](data-model.md#summary-and-visible-result), [nextCount](data-model.md#summary-and-visible-result), and a label that matches the number revealed by the next activation.
-- [ ] T025 [US3] Implement the expanded-count [session transitions](data-model.md#session-state-transitions) and conditional “Show more” action in `src/reviews/ReviewsDialog.tsx`. Preserve revealed reviews on resize, reset expansion on the contracted transitions, announce appends, and restore focus when pagination disappears. Add the focus targets in `src/reviews/ReviewList.tsx`.
-- [ ] T026 [US3] Style the pagination action in `src/reviews/reviews.css` with visible hover and focus states. Verify the last review and action remain reachable at all three reference widths.
+- [X] T024 [US3] Extend the list derivation in `src/reviews/review-model.ts` with [visibleCount](data-model.md#summary-and-visible-result), [nextCount](data-model.md#summary-and-visible-result), and a label that matches the number revealed by the next activation.
+- [X] T025 [US3] Implement the expanded-count [session transitions](data-model.md#session-state-transitions) and conditional “Show more” action in `src/reviews/ReviewsDialog.tsx`. Preserve revealed reviews on resize, reset expansion on the contracted transitions, announce appends, and restore focus when pagination disappears. Add the focus targets in `src/reviews/ReviewList.tsx`.
+- [X] T026 [US3] Style the pagination action in `src/reviews/reviews.css` with visible hover and focus states. Verify the last review and action remain reachable at all three reference widths.
 
 **Checkpoint** — All matching reviews can be reached in order. The pagination suite passes for filtered and unfiltered lists.
 

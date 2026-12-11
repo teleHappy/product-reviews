@@ -2,15 +2,15 @@
 
 ## Prerequisites
 
-Use Node 24 LTS and npm. The workspace shell reported Node 18.19.0 during planning. The commands below apply once the implementation provides the package manifest, lockfile, and scripts listed in the [implementation plan](plan.md). Use a macOS workstation with current Chrome, Firefox, and Safari for installed-browser checks.
+Use Node 24 LTS and npm. The repository's `.nvmrc` selects Node 24. Use a macOS workstation with current Chrome, Firefox, and Safari for installed-browser checks.
 
 ## Install and run
 
 From the repository root, use the following setup if you manage Node with nvm.
 
 ```sh
-nvm install 24
-nvm use 24
+nvm install
+nvm use
 node --version
 npm ci
 npx playwright install chromium firefox webkit

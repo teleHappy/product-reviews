@@ -14,9 +14,11 @@ test('opens the Voyager summary and first desktop batch in recorded order', asyn
   const first = dialog.getByRole('list', { name: 'Reviews', exact: true }).getByRole('listitem').first();
   await expect(first.getByRole('heading')).toHaveText('Lilia McKnight');
   await expect(first.locator('img')).toBeVisible();
-  await expect.poll(() => first.locator('img').evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => first.locator('img').evaluate((image) =>
+    image instanceof HTMLImageElement ? image.naturalWidth : 0,
+  )).toBeGreaterThan(0);
   await expect(dialog.getByText('NC', { exact: true })).toBeVisible();
-  const ratingOnly = dialog.getByRole('listitem').filter({ has: dialog.getByRole('heading', { name: 'Darren Holmes' }) });
+  const ratingOnly = dialog.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Darren Holmes' }) });
   await expect(ratingOnly).toContainText('March 8, 2024');
   await expect(ratingOnly).toContainText('5/5');
   await expect(ratingOnly.locator('.review-card__text')).toHaveCount(0);

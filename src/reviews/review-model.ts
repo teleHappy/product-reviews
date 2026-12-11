@@ -24,6 +24,14 @@ export function getProductReviews(catalog: Catalog, productId: string): Review[]
     ));
 }
 
+export function filterReviews(reviews: readonly Review[], rating: Rating | null): readonly Review[] {
+  return rating === null ? reviews : reviews.filter((review) => review.rating === rating);
+}
+
+export function formatReviewCount(count: number): string {
+  return `${count} ${count === 1 ? 'review' : 'reviews'}`;
+}
+
 export function formatReviewDate(calendarDate: string): string {
   return `${monthAndDay.format(new Date(`${calendarDate}T00:00:00Z`))}, ${calendarDate.slice(0, 4)}`;
 }
@@ -36,6 +44,13 @@ export function getInitials(name: string): string {
 
 export function getBatchSize(desktop: boolean): number {
   return desktop ? 12 : 10;
+}
+
+export function getReviewPage(matchCount: number, batchSize: number, expandedCount: number | null) {
+  const visibleCount = Math.min(matchCount, expandedCount ?? batchSize);
+  const nextCount = Math.min(batchSize, matchCount - visibleCount);
+  const nextLabel = nextCount > 0 ? `Show ${nextCount} more ${nextCount === 1 ? 'review' : 'reviews'}` : null;
+  return { visibleCount, nextCount, nextLabel };
 }
 
 export function summarizeReviews(reviews: readonly Review[]) {

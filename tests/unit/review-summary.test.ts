@@ -5,10 +5,11 @@ import {
 } from '../../src/reviews/review-model';
 
 if (!catalog) throw new Error('Supplied catalog failed validation');
+const suppliedCatalog = catalog;
 
 describe('review summary', () => {
   it('scopes the list to Voyager Hoodie and sorts it newest first', () => {
-    const rows = getProductReviews(catalog, 'voyager-hoodie');
+    const rows = getProductReviews(suppliedCatalog, 'voyager-hoodie');
     expect(rows).toHaveLength(62);
     expect(rows.every((review) => review.productId === 'voyager-hoodie')).toBe(true);
     expect(rows[0]).toMatchObject({ reviewerId: 'lilia-mcknight', calendarDate: '2024-05-26' });
@@ -30,7 +31,7 @@ describe('review summary', () => {
   });
 
   it('includes rating-only reviews and rounds each displayed band independently', () => {
-    const summary = summarizeReviews(getProductReviews(catalog, 'voyager-hoodie'));
+    const summary = summarizeReviews(getProductReviews(suppliedCatalog, 'voyager-hoodie'));
     expect(summary.reviewCount).toBe(62);
     expect(summary.averageRating.toFixed(1)).toBe('4.1');
     expect(summary.bands.map((band) => band.percent)).toEqual([39, 35, 19, 6, 0]);
@@ -38,7 +39,7 @@ describe('review summary', () => {
   });
 
   it('has five zero bands for a product without reviews', () => {
-    const summary = summarizeReviews(getProductReviews(catalog, 'city-quilted-jacket'));
+    const summary = summarizeReviews(getProductReviews(suppliedCatalog, 'city-quilted-jacket'));
     expect(summary.reviewCount).toBe(0);
     expect(summary.averageRating).toBe(0);
     expect(summary.bands.map((band) => band.percent)).toEqual([0, 0, 0, 0, 0]);

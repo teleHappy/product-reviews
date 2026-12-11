@@ -11,7 +11,7 @@ export async function mockReviewAssets(page: Page, avatarFailure = false) {
 }
 
 export async function openReviews(page: Page, product = 'voyager-hoodie') {
-  await page.getByLabel('Product', { exact: true }).selectOption(product);
+  await page.getByRole('combobox', { name: 'Product', exact: true }).selectOption(product);
   await page.getByRole('button', { name: 'View reviews' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
