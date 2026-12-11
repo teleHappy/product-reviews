@@ -9,6 +9,11 @@ test('appends all desktop batches in order and focuses the first review in the f
   const rows = dialog.getByRole('list', { name: 'Reviews', exact: true }).getByRole('listitem');
   const showTwelve = dialog.getByRole('button', { name: 'Show 12 more reviews' });
   await expect(rows).toHaveCount(12);
+  await showTwelve.focus();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Close reviews' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(showTwelve).toBeFocused();
   const initialHeadings = await rows.getByRole('heading').allTextContents();
 
   for (const shown of [24, 36, 48, 60]) {
@@ -28,6 +33,8 @@ test('appends all desktop batches in order and focuses the first review in the f
   expect(dates).toEqual([...dates].sort().reverse());
   const keys = await rows.evaluateAll((items) => items.map((item) => item.getAttribute('data-review-index')));
   expect(new Set(keys).size).toBe(62);
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Close reviews' })).toBeFocused();
 });
 
 test('updates the untouched batch on resize and retains an expanded count', async ({ page }) => {

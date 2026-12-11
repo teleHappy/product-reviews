@@ -99,10 +99,11 @@ select {
 
 .review-dialog {
   --dialog-padding: 16px;
-  --dialog-gap: 48px;
+  --dialog-gap: 80px;
+  --dialog-max-height: calc(100dvh - min(var(--dialog-gap) * 2, 24dvh));
   width: calc(100% - 32px);
   max-width: 1008px;
-  max-height: calc(100dvh - min(var(--dialog-gap) * 2, 24dvh));
+  max-height: var(--dialog-max-height);
   margin: auto;
   padding: 0;
   overflow: auto;
@@ -115,6 +116,11 @@ select {
   box-shadow: 0 8px 24px #0002;
   font-size: clamp(0.9375rem, 0.85rem + 0.24vw, 1rem);
   line-height: 1.5;
+}
+
+.review-dialog:has(.review-empty--product) {
+  --dialog-gap: 48px;
+  min-height: var(--dialog-max-height);
 }
 
 .review-dialog::backdrop {
@@ -159,6 +165,11 @@ select {
   display: grid;
   gap: 32px;
   padding: 8px var(--dialog-padding) 24px;
+}
+
+.review-dialog__content:has(.review-empty--product) {
+  min-height: calc(var(--dialog-max-height) - 60px);
+  grid-template-rows: auto 1fr;
 }
 
 .rating-summary h3 {
@@ -426,6 +437,10 @@ select {
   .review-dialog__content {
     gap: 40px;
   }
+
+  .review-dialog:has(.review-empty--product) {
+    --dialog-gap: 80px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -436,6 +451,14 @@ select {
   .review-dialog__content {
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
     gap: clamp(32px, 4.45vw, 64px);
+  }
+
+  .review-dialog:has(.review-empty--product) {
+    --dialog-gap: 72px;
+  }
+
+  .review-dialog__content:has(.review-empty--product) {
+    grid-template-rows: 1fr;
   }
 
   .review-results:has(.review-empty) {

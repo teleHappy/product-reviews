@@ -38,6 +38,10 @@ test('shows the no-reviews state and restores focus on dismissal', async ({ page
   expect((await new AxeBuilder({ page }).withTags(accessibilityTags).analyze()).violations).toEqual([]);
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: 'Close reviews' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Close reviews' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(dialog.getByRole('button', { name: 'Close reviews' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('button', { name: 'View reviews' })).toBeFocused();

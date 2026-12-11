@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import type { KeyboardEvent, RefObject } from 'react';
 import type { Catalog, Rating } from './review-data';
 import {
   desktopMediaQuery, filterReviews, formatReviewCount, getBatchSize, getProductReviews, getReviewPage,
@@ -144,6 +144,27 @@ export function ReviewsDialog({ catalog, productId, open, onClose, opener, fallb
     }
   }, [open, opener, fallbackFocus, product]);
 
+  function wrapTab(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== 'Tab') return;
+
+    const dialog = event.currentTarget;
+    const buttons = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+    const first = buttons[0];
+    if (!first) return;
+    const lastButton = buttons.at(-1);
+    const last = lastButton !== first && lastButton ? lastButton :
+      dialog.querySelector<HTMLInputElement>('input:checked:not(:disabled)') ??
+      dialog.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)') ?? first;
+
+    const active = document.activeElement;
+    const afterLast = active instanceof HTMLElement && active.tabIndex < 0 &&
+      Boolean(last.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (event.shiftKey ? active === first || active === titleRef.current : active === last || afterLast) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+
   if (!product) return null;
 
   return (
@@ -151,6 +172,7 @@ export function ReviewsDialog({ catalog, productId, open, onClose, opener, fallb
       className="review-dialog"
       aria-labelledby={titleId}
       ref={dialogRef}
+      onKeyDown={wrapTab}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

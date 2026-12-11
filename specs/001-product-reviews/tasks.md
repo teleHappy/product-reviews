@@ -96,10 +96,10 @@ Create the typed fixture boundary shared by all three stories.
 
 ## Phase 6: Polish and Cross-Cutting Verification
 
-- [ ] T027 Run the typecheck, lint, Vitest, Playwright, and production build scripts from `package.json` on the same revision. Record the commands and results in `specs/001-product-reviews/verification.md`.
+- [X] T027 Run the typecheck, lint, Vitest, Playwright, and production build scripts from `package.json` on the same revision. Record the commands and results in `specs/001-product-reviews/verification.md`.
 - [ ] T028 Run installed Chrome, Firefox, and Safari acceptance checks and compare all nine [design references](../../designs/) using `specs/001-product-reviews/quickstart.md`. Record versions, widths, results, and any fixes verified in `specs/001-product-reviews/verification.md`.
 - [ ] T029 Run the manual WCAG 2.2 AA checks in `specs/001-product-reviews/quickstart.md`, including keyboard focus, screen-reader announcements, 320 px reflow, 200% text resize, contrast, and target size. Record results and resolve accessibility failures before marking the feature complete in `specs/001-product-reviews/verification.md`.
-- [ ] T030 Record the disposition of the optional performance target from `specs/001-product-reviews/spec.md` in `specs/001-product-reviews/verification.md`. If measured, record the mobile setup and median time to a readable initial list across five comparable runs.
+- [X] T030 Record the disposition of the optional performance target from `specs/001-product-reviews/spec.md` in `specs/001-product-reviews/verification.md`. If measured, record the mobile setup and median time to a readable initial list across five comparable runs.
 
 ## Dependencies and Execution Order
 

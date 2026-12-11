@@ -32,7 +32,7 @@ interface ReviewListProps {
 export function ReviewList({ reviews, reviewers, filtered }: ReviewListProps) {
   if (reviews.length === 0) {
     return (
-      <div className="review-empty">
+      <div className={filtered ? 'review-empty' : 'review-empty review-empty--product'}>
         <span className="review-empty__icon" aria-hidden="true"><span /></span>
         <h4>{filtered ? 'No reviews match this rating' : 'No reviews yet!'}</h4>
         {!filtered && <p>Be the first to review this product</p>}
