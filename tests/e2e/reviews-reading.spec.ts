@@ -4,6 +4,12 @@ import { accessibilityTags, mockReviewAssets, openReviews } from './review-fixtu
 
 test('opens the Voyager summary and first desktop batch in recorded order', async ({ page }) => {
   await mockReviewAssets(page);
+  let releaseAvatar!: () => void;
+  const avatarResponse = new Promise<void>((resolve) => { releaseAvatar = resolve; });
+  await page.route('**/lilia-mcknight.jpg', async (route) => {
+    await avatarResponse;
+    await route.fallback();
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const dialog = await openReviews(page);
@@ -13,10 +19,18 @@ test('opens the Voyager summary and first desktop batch in recorded order', asyn
   await expect(dialog.getByRole('list', { name: 'Reviews', exact: true }).getByRole('listitem')).toHaveCount(12);
   const first = dialog.getByRole('list', { name: 'Reviews', exact: true }).getByRole('listitem').first();
   await expect(first.getByRole('heading')).toHaveText('Lilia McKnight');
+  try {
+    await expect(first.getByText('LM', { exact: true })).toBeVisible();
+    await expect(first.locator('img')).toHaveCSS('opacity', '0');
+  } finally {
+    releaseAvatar();
+  }
   await expect(first.locator('img')).toBeVisible();
   await expect.poll(() => first.locator('img').evaluate((image) =>
     image instanceof HTMLImageElement ? image.naturalWidth : 0,
   )).toBeGreaterThan(0);
+  await expect(first.getByText('LM', { exact: true })).toHaveCount(0);
+  await expect(first.locator('img')).toHaveCSS('opacity', '1');
   await expect(dialog.getByText('NC', { exact: true })).toBeVisible();
   const ratingOnly = dialog.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Darren Holmes' }) });
   await expect(ratingOnly).toContainText('March 8, 2024');
@@ -59,6 +73,7 @@ test('uses a ten-review batch at both narrow widths and falls back after an avat
   const rows = dialog.getByRole('list', { name: 'Reviews', exact: true }).getByRole('listitem');
   await expect(rows).toHaveCount(10);
   await expect(rows.first().getByText('LM', { exact: true })).toBeVisible();
+  await expect(rows.first().locator('img')).toHaveCount(0);
   await page.setViewportSize({ width: 768, height: 1024 });
   await expect(rows).toHaveCount(10);
   expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);

@@ -24,4 +24,4 @@ The final browser run includes forward and reverse keyboard wrapping, focus afte
 
 - Verified focus entry, keyboard selection, focus wrapping, focus after clearing or final pagination, and return to the opener in the browser suite. Chrome showed the pagination action was reachable without horizontal dialog overflow at 320 CSS px, including with root text scaled to 200%.
 - Axe reported zero violations in the tested states. The manual VoiceOver pass and full manual WCAG 2.2 AA review remain open.
-- Deferred the optional one-second performance measurement.
+- In five local Chrome development runs at 375 × 812 CSS px, with a 4× CPU slowdown and avatar responses delayed by two seconds, the median click-to-paint proxy was 185 ms to open the dialog, 110 ms to filter, and 113 ms to reveal another batch. The open measurement met the optional one-second target in this setup. Initials were visible before the photos loaded in all five runs.

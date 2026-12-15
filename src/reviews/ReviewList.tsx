@@ -4,22 +4,29 @@ import { formatReviewDate, getInitials } from './review-model';
 import { RatingStars } from './RatingStars';
 
 function Avatar({ reviewer }: { reviewer: Reviewer }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const [imageResult, setImageResult] = useState<{ url: string; loaded: boolean } | null>(null);
   const { avatarUrl, name } = reviewer;
+  const loaded = imageResult?.url === avatarUrl ? imageResult.loaded : undefined;
 
-  return avatarUrl && avatarUrl !== failedUrl ? (
-    <img
-      className="review-avatar"
-      src={avatarUrl}
-      alt=""
-      width={48}
-      height={48}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailedUrl(avatarUrl)}
-    />
-  ) : (
-    <span className="review-avatar" aria-hidden="true">{getInitials(name)}</span>
+  return (
+    <span className="review-avatar" aria-hidden="true">
+      {!loaded && getInitials(name)}
+      {avatarUrl && loaded !== false && (
+        <img
+          key={avatarUrl}
+          className="review-avatar__image"
+          data-loaded={loaded === true}
+          src={avatarUrl}
+          alt=""
+          width={48}
+          height={48}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setImageResult({ url: avatarUrl, loaded: true })}
+          onError={() => setImageResult({ url: avatarUrl, loaded: false })}
+        />
+      )}
+    </span>
   );
 }
 
